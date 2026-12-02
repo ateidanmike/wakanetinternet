@@ -70,6 +70,60 @@
   .xmas-gift-fields.open { display: block; }
   .xmas-gift-fields h4 { font-family: 'Syne', sans-serif; font-size: 0.95rem; margin-bottom: 12px; }
 
+  .xmas-hero .hero-overlay { background:
+      radial-gradient(circle at 85% 30%, rgba(198,44,44,.35), transparent 40%),
+      radial-gradient(circle at 10% 85%, rgba(31,122,77,.35), transparent 45%),
+      linear-gradient(160deg, rgba(13,26,54,.95) 0%, rgba(22,36,71,.9) 50%, rgba(58,16,32,.92) 100%); }
+  .xmas-hero .hero-grid { grid-template-columns: 1.15fr 1fr; }
+  .xmas-hero .xh-badge { background: rgba(245,196,81,.14); border-color: rgba(245,196,81,.45); color: var(--xmas-gold); }
+  .xmas-hero h1 span { color: var(--xmas-gold); white-space: nowrap; }
+  .xmas-hero p { max-width: 520px; margin-bottom: 24px; }
+  .xh-count { display: flex; align-items: center; gap: 8px; margin-bottom: 28px; animation: fadeUp .6s .25s ease both; }
+  .xh-count-lbl { color: rgba(255,255,255,.6); font-size: .8rem; font-weight: 600; margin-right: 6px; }
+  .xh-count div { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); border-radius: 12px; min-width: 60px; padding: 8px 6px 6px; text-align: center; }
+  .xh-count b { display: block; font-family: 'Syne', sans-serif; color: #fff; font-size: 1.5rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+  .xh-count small { display: block; margin-top: 4px; color: rgba(255,255,255,.5); font-size: .64rem; text-transform: uppercase; letter-spacing: 1px; }
+  .xmas-hero .btn-primary { background: var(--xmas-red); box-shadow: 0 4px 20px rgba(198,44,44,.45); }
+  .xmas-hero .btn-primary:hover { background: #d93a3a; }
+
+  .xh-gift { position: relative; width: 100%; max-width: 380px; margin-top: 34px; border-radius: 24px; padding: 34px 28px 26px;
+    background: linear-gradient(160deg, #b32626, #7d1717); box-shadow: 0 24px 80px rgba(0,0,0,.4); overflow: visible; }
+  .xh-gift::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 26px; margin-left: -13px; background: linear-gradient(90deg, #d9a62f, #f5c451, #d9a62f); opacity: .9; }
+  .xh-bow { position: absolute; width: 120px; height: 60px; left: 50%; top: -42px; margin-left: -60px; filter: drop-shadow(0 4px 6px rgba(0,0,0,.3)); z-index: 2; }
+  .xh-gift-inner { position: relative; background: #101e3f; border-radius: 18px; padding: 24px 22px 20px; text-align: center; }
+  .xh-tag { display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--xmas-gold); border: 1px solid rgba(245,196,81,.4); border-radius: 50px; padding: 3px 12px; }
+  .xh-price { font-family: 'Syne', sans-serif; font-size: 4rem; font-weight: 800; color: #fff; line-height: 1; letter-spacing: -2px; margin-top: 12px; }
+  .xh-price small { font-size: 1.2rem; color: var(--orange); letter-spacing: 0; margin-right: 6px; vertical-align: super; }
+  .xh-price-lbl { color: rgba(255,255,255,.55); font-size: .85rem; margin: 4px 0 18px; }
+  .xh-up-title { font-weight: 700; color: #fff; font-size: .86rem; margin-bottom: 8px; text-align: left; }
+  .xh-up { list-style: none; margin: 0 0 16px; padding: 0; text-align: left; }
+  .xh-up li { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; font-size: .82rem; color: rgba(255,255,255,.65); padding: 7px 10px; border-radius: 8px; }
+  .xh-up li:nth-child(odd) { background: rgba(255,255,255,.05); }
+  .xh-up b { color: #fff; font-weight: 600; }
+  .xh-arrow { color: var(--xmas-gold); }
+  .xh-get { color: #7ee2a8; font-weight: 700; text-align: right; }
+
+  .xh-ornaments { position: absolute; left: 0; right: 0; top: 0; height: 0; z-index: 1; pointer-events: none; }
+  .xh-orn { position: absolute; top: 105px; width: 2px; height: var(--len); background: rgba(255,255,255,.25); transform-origin: top center; animation: xhSwing 4s ease-in-out infinite alternate; }
+  .xh-orn::after { content: ''; position: absolute; left: 50%; bottom: -22px; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, rgba(255,255,255,.75), var(--c) 40%, rgba(0,0,0,.35) 100%); box-shadow: 0 0 18px var(--c); }
+  .xh-orn::before { content: ''; position: absolute; left: 50%; bottom: -3px; width: 8px; height: 5px; margin-left: -4px; background: #d9a62f; border-radius: 2px; }
+  .xh-orn-lg::after { width: 32px; height: 32px; margin-left: -16px; bottom: -30px; }
+  @keyframes xhSwing { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+  @media (prefers-reduced-motion: reduce) { .xh-orn { animation: none; } }
+  @media (max-width: 1600px) { .xh-orn:nth-child(2), .xh-orn:nth-child(3), .xh-orn:nth-child(4), .xh-orn:nth-child(5) { display: none; } }
+  @media (max-width: 900px) {
+    .xh-count { justify-content: center; flex-wrap: wrap; }
+    .xh-count-lbl { width: 100%; text-align: center; margin: 0 0 2px; }
+    .xmas-hero .hero-grid { grid-template-columns: 1fr; }
+    .xh-orn { top: 125px; }
+  }
+  @media (max-width: 640px) {
+    .xh-count div { min-width: 0; flex: 1; max-width: 68px; }
+    .xh-count b { font-size: 1.3rem; }
+    .xh-orn { --len: 28px !important; }
+  }
+
   #xmasSnow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 999; }
 
   @media (max-width: 900px) { .xmas-cards { grid-template-columns: 1fr; } }
@@ -147,12 +201,6 @@
         '<span class="xmas-label">🎄 CHRISTMAS OFFER · ENDS ' + endLabel.toUpperCase() + '</span>' +
         '<h2 class="xmas-title" id="xmasTitle">Get connected for Christmas: <span>' + INSTALL_PRICE + '</span> installation</h2>' +
         '<p class="xmas-sub">Sign up before ' + endLabel + ' and get a free speed upgrade through the holidays. Sending internet home to family? You can gift it too.</p>' +
-        '<div class="xmas-count" id="xmasCount" role="timer" aria-label="Time left on the Christmas offer">' +
-          '<div><b data-u="d">0</b><small>Days</small></div>' +
-          '<div><b data-u="h">00</b><small>Hours</small></div>' +
-          '<div><b data-u="m">00</b><small>Mins</small></div>' +
-          '<div><b data-u="s">00</b><small>Secs</small></div>' +
-        '</div>' +
         '<div class="xmas-cards">' +
           '<div class="xmas-card"><div class="ico">🔧</div><h3>' + INSTALL_PRICE + ' installation</h3>' +
             '<p>Get your home fiber installed for just ' + INSTALL_PRICE + ' when you sign up before ' + endLabel + '.</p>' +
@@ -170,18 +218,81 @@
   var packages = document.getElementById('packages');
   if (packages) packages.parentNode.insertBefore(section, packages);
 
+  /* ---------- 3b. Christmas landing hero (replaces the normal hero while the offer runs) ---------- */
+  var hero = document.querySelector('.hero');
+  var heroGrid = hero && hero.querySelector('.hero-grid');
+  if (heroGrid) {
+    hero.classList.add('xmas-hero');
+    var rows = [[20, 1500], [30, 2500], [40, 3500], [50, 4000]].map(function (p) {
+      return '<li><span>Pay for <b>' + p[0] + ' Mbps</b></span><span class="xh-arrow">→</span><span class="xh-get">Get ' + UPGRADE[p[0]] + ' Mbps</span></li>';
+    }).join('');
+    heroGrid.innerHTML =
+      '<div class="hero-content">' +
+        '<div class="hero-badge xh-badge">🎄 Christmas offer · ends ' + endLabel + '</div>' +
+        '<h1>This Christmas, get connected for just <span>' + INSTALL_PRICE + '</span></h1>' +
+        '<p>Fast home fiber in Ngong installed for ' + INSTALL_PRICE + ', plus the next speed up free through the holidays. Sending internet home? Gift Wakanet to your family.</p>' +
+        '<div class="xh-count" role="timer" aria-label="Time left on the Christmas offer">' +
+          '<span class="xh-count-lbl">Offer ends in</span>' +
+          '<div><b data-u="d">0</b><small>Days</small></div>' +
+          '<div><b data-u="h">00</b><small>Hrs</small></div>' +
+          '<div><b data-u="m">00</b><small>Min</small></div>' +
+          '<div><b data-u="s">00</b><small>Sec</small></div>' +
+        '</div>' +
+        '<div class="hero-btns">' +
+          '<a href="#contact" class="btn-primary" data-xmas-go="contact">Claim ' + INSTALL_PRICE + ' installation</a>' +
+          '<a href="#contact" class="btn-secondary" data-xmas-gift>🎁 Gift to family</a>' +
+        '</div>' +
+        '<div class="hero-trust">' +
+          ['No contracts', '24hr installation', 'Free router'].map(function (t) {
+            return '<div class="hero-trust-item"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>' + t + '</div>';
+          }).join('') +
+        '</div>' +
+      '</div>' +
+      '<div class="hero-visual">' +
+        '<div class="xh-gift">' +
+          '<svg class="xh-bow" viewBox="0 0 120 60" aria-hidden="true">' +
+            '<path d="M60 44 C40 10 8 8 12 30 C15 46 42 46 60 44 Z" fill="#f5c451"/>' +
+            '<path d="M60 44 C80 10 112 8 108 30 C105 46 78 46 60 44 Z" fill="#f5c451"/>' +
+            '<path d="M60 44 C44 24 22 20 24 32 C26 40 44 42 60 44 Z" fill="#d9a62f"/>' +
+            '<path d="M60 44 C76 24 98 20 96 32 C94 40 76 42 60 44 Z" fill="#d9a62f"/>' +
+            '<circle cx="60" cy="44" r="9" fill="#e8b53e"/>' +
+          '</svg>' +
+          '<div class="xh-gift-inner">' +
+            '<div class="xh-tag">Christmas deal</div>' +
+            '<div class="xh-price">' + INSTALL_PRICE.replace('KSH ', '<small>KSH</small>') + '</div>' +
+            '<div class="xh-price-lbl">Home fiber installation</div>' +
+            '<div class="xh-up-title">⚡ Free holiday speed upgrade</div>' +
+            '<ul class="xh-up">' + rows + '</ul>' +
+            '<div class="hero-stats">' +
+              '<div class="hero-stat"><div class="hero-stat-val">Ksh 1.5k</div><div class="hero-stat-lbl">From / mo</div></div>' +
+              '<div class="hero-stat"><div class="hero-stat-val">24/7</div><div class="hero-stat-lbl">Support</div></div>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    // hanging baubles along the top edge
+    var baubles = [
+      ['3%', 60, '#c62c2c'], ['9%', 110, '#f5c451'], ['16%', 40, '#1f7a4d'],
+      ['82%', 50, '#f5c451'], ['89%', 120, '#c62c2c'], ['95%', 70, '#1f7a4d']
+    ];
+    var orn = document.createElement('div');
+    orn.className = 'xh-ornaments';
+    orn.setAttribute('aria-hidden', 'true');
+    orn.innerHTML = baubles.map(function (b, i) {
+      return '<span class="xh-orn' + (i === 1 || i === 4 ? ' xh-orn-lg' : '') + '" style="left:' + b[0] + ';--len:' + b[1] + 'px;--c:' + b[2] + ';animation-delay:-' + (i * 0.7) + 's"></span>';
+    }).join('');
+    hero.appendChild(orn);
+  }
+
   /* ---------- countdown ticker ---------- */
   var barTime = document.getElementById('xmasBarTime');
-  var countEls = {};
-  section.querySelectorAll('[data-u]').forEach(function (b) { countEls[b.dataset.u] = b; });
+  var countEls = document.querySelectorAll('[data-u]');
   function tick() {
     var r = remaining();
     if (r.ms <= 0) { location.reload(); return; } // offer over: reload drops all festive bits
     if (barTime) barTime.textContent = 'Ends in ' + r.d + 'd ' + r.h + 'h ' + pad(r.m) + 'm';
-    countEls.d.textContent = r.d;
-    countEls.h.textContent = pad(r.h);
-    countEls.m.textContent = pad(r.m);
-    countEls.s.textContent = pad(r.s);
+    countEls.forEach(function (b) { var u = b.dataset.u; b.textContent = u === 'd' ? r.d : pad(r[u]); });
   }
   tick();
   setInterval(tick, 1000);
