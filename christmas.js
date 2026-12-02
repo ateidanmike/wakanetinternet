@@ -313,6 +313,34 @@
   var pkgSub = document.querySelector('#packages .section-sub');
   if (pkgSub) pkgSub.insertAdjacentHTML('beforeend', ' <strong style="color:var(--xmas-red)">Christmas: pay for one speed, get the next one up free until ' + endLabel + '.</strong>');
 
+  /* ---------- 4b. swap "Free Installation" wording for the offer price ---------- */
+  // Exact phrases from index.html -> Christmas wording. index.html itself is untouched,
+  // so the originals come back automatically when this file is off.
+  var WORDING = [
+    ['All plans include free router, free installation, and unlimited data.', 'All plans include a free router, ' + INSTALL_PRICE + ' Christmas installation, and unlimited data.'],
+    ['Free Install', INSTALL_PRICE + ' Install'],
+    ['Free Installation', INSTALL_PRICE + ' Installation'],
+    ['Router and professional installation included with every fiber plan — zero upfront cost.', 'Free router plus professional installation for just ' + INSTALL_PRICE + ' this Christmas.'],
+    ['We provide it as part of the free installation package at no additional cost.', 'It comes free with your installation, at no additional cost.'],
+    ['to schedule your free installation.', 'to schedule your installation (just ' + INSTALL_PRICE + ' this Christmas).'],
+    ['We Install for Free', 'Installation for Just ' + INSTALL_PRICE],
+    ['We install the router at no charge — you pay nothing upfront.', 'Installation is just ' + INSTALL_PRICE + ' this Christmas, and the router is free.']
+  ];
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode: function (n) { return n.parentNode.closest('script, style, .xmas-hero, #christmas') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; }
+  });
+  var textNodes = [];
+  while (walker.nextNode()) textNodes.push(walker.currentNode);
+  textNodes.forEach(function (n) {
+    var t = n.nodeValue, orig = t;
+    for (var i = 0; i < WORDING.length; i++) {
+      if (t.indexOf(WORDING[i][0]) !== -1) { t = t.split(WORDING[i][0]).join(WORDING[i][1]); break; }
+    }
+    if (t !== orig) n.nodeValue = t;
+  });
+  var refer = document.querySelector('a.btn-refer');
+  if (refer) refer.href = refer.href.replace(/with%20free%20installation/, 'with%20KSH%20500%20installation%20this%20Christmas');
+
   /* ---------- 5. "Gift Wakanet to family" on the signup form ---------- */
   var locInput = document.getElementById('location');
   var locGroup = locInput && locInput.closest('.form-group');
